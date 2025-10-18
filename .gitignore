@@ -1,0 +1,36 @@
+@"
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python virtual env & pip cache
+pip-wheel-metadata/
+
+# Models & large files (optional: ignore models if you don't want to push them)
+models/
+
+# Data (do not push raw images)
+data/
+
+# IDE settings
+.vscode/
+.idea/
+
+# logs
+*.log
+
+# env files
+.env
+"@ | Out-File -Encoding utf8 .gitignore
