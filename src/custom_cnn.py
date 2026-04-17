@@ -1,5 +1,6 @@
 # src/custom_cnn.py
 import os
+import matplotlib.pyplot as plt
 import tensorflow as tf
 from tensorflow.keras import layers, models
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
@@ -78,6 +79,25 @@ history = model.fit(
     epochs=30,
     callbacks=callbacks
 )
+
+# Accuracy Plot
+plt.plot(history.history['accuracy'], label='Train Accuracy')
+plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+plt.legend()
+plt.title('Accuracy Curve')
+plt.xlabel('Epochs')
+plt.ylabel('Accuracy')
+plt.savefig("models/accuracy_plot.png")
+plt.clf()
+
+# Loss Plot
+plt.plot(history.history['loss'], label='Train Loss')
+plt.plot(history.history['val_loss'], label='Validation Loss')
+plt.legend()
+plt.title('Loss Curve')
+plt.xlabel('Epochs')
+plt.ylabel('Loss')
+plt.savefig("models/loss_plot.png")
 
 print(f"✅ Custom CNN model saved at: {checkpoint_path}")
 

@@ -1,4 +1,5 @@
 import os
+import matplotlib.pyplot as plt
 import tensorflow as tf
 from tensorflow.keras import layers, models
 from src.data import make_dataset_from_dir, IMG_SIZE, BATCH_SIZE
@@ -43,6 +44,25 @@ def fine_tune():
         validation_data=val_ds,
         epochs=10
     )
+
+    # Accuracy Plot
+    plt.plot(history.history['accuracy'], label='Train Accuracy')
+    plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+    plt.legend()
+    plt.title('Accuracy Curve')
+    plt.xlabel('Epochs')
+    plt.ylabel('Accuracy')
+    plt.savefig("models/accuracy_plot.png")
+    plt.clf()
+
+    # Loss Plot
+    plt.plot(history.history['loss'], label='Train Loss')
+    plt.plot(history.history['val_loss'], label='Validation Loss')
+    plt.legend()
+    plt.title('Loss Curve')
+    plt.xlabel('Epochs')
+    plt.ylabel('Loss')
+    plt.savefig("models/loss_plot.png")
 
     # Unfreeze top layers of base model for deeper fine-tuning
     print("🔓 Unfreezing base model for deep fine-tuning...")
