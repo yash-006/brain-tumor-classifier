@@ -13,7 +13,7 @@ TRAIN_DIR = os.path.join(BASE_DATA_DIR, "train")
 VAL_DIR = os.path.join(BASE_DATA_DIR, "val")
 
 # -----------------------------
-# DATA AUGMENTATION (NEW ✅)
+# DATA AUGMENTATION
 # -----------------------------
 data_augmentation = tf.keras.Sequential([
     tf.keras.layers.RandomFlip("horizontal"),
@@ -27,6 +27,7 @@ data_augmentation = tf.keras.Sequential([
 def make_dataset_from_dir(data_dir, img_size=IMG_SIZE, batch_size=BATCH_SIZE, shuffle=True):
     """
     Create tf.data.Dataset from directory with preprocessing + augmentation.
+    Images are scaled to [0, 1]. Augmentation is applied only when shuffle=True (training).
     """
 
     ds = tf.keras.preprocessing.image_dataset_from_directory(
@@ -39,19 +40,20 @@ def make_dataset_from_dir(data_dir, img_size=IMG_SIZE, batch_size=BATCH_SIZE, sh
         color_mode="rgb"
     )
 
-    # -----------------------------
-    # PREPROCESS + AUGMENTATION
-    # -----------------------------
+    # CHANGE 1: cache the raw images BEFORE augmentation,
+    # so augmentation is re-randomized every epoch.
+    ds = ds.cache()
+
     def _map_fn(x, y):
         x = tf.cast(x, tf.float32) / 255.0
 
-        # Apply augmentation ONLY on training data
+        # CHANGE 2: training=True is required, otherwise the random layers do nothing
         if shuffle:
-            x = data_augmentation(x)
+            x = data_augmentation(x, training=True)
 
         return x, y
 
     ds = ds.map(_map_fn, num_parallel_calls=tf.data.AUTOTUNE)
-    ds = ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
+    ds = ds.prefetch(buffer_size=tf.data.AUTOTUNE)
 
     return ds

@@ -34,3 +34,5 @@ data/
 # env files
 .env
 "@ | Out-File -Encoding utf8 .gitignore
+
+.streamlit/secrets.toml

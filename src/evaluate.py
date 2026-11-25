@@ -39,7 +39,6 @@ def evaluate():
     plt.tight_layout()
     plt.savefig("models/confusion_matrix_test.png")
     print("\nSaved confusion matrix to models/confusion_matrix_test.png")
-    plt.show()
 
 if __name__ == "__main__":
     evaluate()
