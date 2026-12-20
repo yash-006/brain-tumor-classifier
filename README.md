@@ -142,7 +142,7 @@ python -m src.evaluate
 python -m src.evaluate_custom_cnn
 
 # 6. Launch the web app
-streamlit run app.py
+streamlit run src/app.py
 ```
 
 Trained models are saved to `models/mobilenetv2_finetuned.keras` and `models/custom_cnn.keras`.
@@ -176,7 +176,7 @@ Images are resized to 224×224, converted to RGB, and scaled to [0, 1]. Training
 ## 🖥️ Streamlit App
 
 ```bash
-streamlit run app.py
+streamlit run src/app.py
 ```
 
 **Features**
@@ -199,7 +199,6 @@ Class Probabilities:
   pituitary    0.67%
 ```
 
-> `app.py` resolves model paths relative to its parent directory. If you keep it in the project root, make sure `PROJECT_ROOT` points to the folder that contains `models/`.
 
 ---
 
