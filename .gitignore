@@ -19,7 +19,7 @@ Thumbs.db
 pip-wheel-metadata/
 
 # Models & large files (optional: ignore models if you don't want to push them)
-models/
+models/efficientnet_top.h5
 
 # Data (do not push raw images)
 data/
