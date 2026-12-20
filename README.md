@@ -228,3 +228,5 @@ Class Probabilities:
 
 ## 📄 License
 _Add a license (e.g., MIT) and cite the dataset source and license here._
+
+**Live demo:** https://btclassifier.streamlit.app
